@@ -20,7 +20,7 @@ All thoses modifications can be found in the [fork](https://github.com/SaacPSI/p
 
 The PsiStudio Pipeline feature provides a framework for loading, managing, and executing pipeline plugins within PsiStudio. This allows users to run custom data processing pipelines directly within the visualization environment.
 
-![Menu](./docs/Menu.png) 
+[[/images/Menu.png]]
 
 ### Core Components
 
@@ -96,7 +96,8 @@ This WPF window provides the user interface for selecting and loading pipeline p
 - PluginMap for discovering available plugins
 - Settings storage for selected plugins
 
-![PipelineBrowser](./docs/PipelinePluginBrowser.png) 
+
+[[/images/PipelinePluginBrowser.png]]
 
 ### Integration with MainWindowViewModel
 
@@ -140,7 +141,7 @@ User Selects Plugin
 [Plugin state available in MainWindowViewModel]
 ```
 
-![PipelineAssemblies](./docs/AdditionalPipelinePlugins.png) 
+[[/images/AdditionalPipelinePlugins.png]]
 
 ### Integration with PsiStudioSettings
 
@@ -270,7 +271,7 @@ public class PsiStudioNetworkSettings
 }
 ```
 
-![NetworkSettings](./docs/NetworkSettings.png) 
+[[/images/NetworkSettings.png]]
 
 #### 2.4 NetworkConfigurationWindow
 **File:** `Sources\Tools\PsiStudio\Microsoft.Psi.PsiStudio\Network\NetworkConfigurationWindow.xaml.cs`
@@ -388,7 +389,7 @@ private void OpenDataset(Dataset dataset)
 The network subsystem supports any stream types through loading assemblies containings classes for serializing and deserializing with three methods `GetFormat`, `Write` & `Read`. Thoses (de)serializing are loaded throught the Addional Assemblies mechanism. 
 The exception for stream types is Audio stream that are managed throught the pipeline insode the navigator to make sure that the audio is correct (see Navigator.cs:902).
 
-![AdditionalAssemblies](./docs/AdditionalAssemblies.png) 
+[[/images/AdditionalAssemblies.png]]
 
 ---
 
@@ -454,7 +455,7 @@ A placeholder panel in instant visualization containers, adding a context menu i
                    commandParameter: this));
 ```
 
-![ExternalViewer](./docs/ExternalViewer.png) 
+[[/images/ExternalViewer.png]]
 
 #### 3.4 VisualizationContext Extensions
 **File:** `Sources\Visualization\Microsoft.Psi.Visualization.Windows\VisualizationContext.cs`
@@ -507,7 +508,7 @@ Dialog for selecting external viewer applications:
 - Confirm selection
 
 **UI Layout:**
-![ExternalViewerBrowser](./docs/ExternalViewerBrowser.png) 
+[[/images/ExternalViewerBrowser.png]]
 
 ### Data Flow for External Viewer
 
@@ -575,11 +576,11 @@ External viewers can be associated with specific stream types:
           }
 ```
 
-### Concurrency & Thread Safety
+### Concurrency, Thread Safety & Limitations
 
 All components handle concurrent operations safely:
 
-- **Pipeline Plugin**: Executes on dedicated worker thread
+- **Pipeline Plugin**: Executes on dedicated worker thread, if PsiStudio crashes the pipeline might still run.
 - **Network Streams**: Non-blocking async operations
-- **External Viewer**: Basic process communication on child application
+- **External Viewer**: Basic process communication on child application, if PsiStudio crashes the application might still run.
 
