@@ -1,14 +1,13 @@
-# Examples
 
-## Overview
+# Overview
 
 **TestingConsole** is a console application that serves as a testing ground and example repository for various SAAC components and integration scenarios. It contains numerous commented examples demonstrating different features and use cases.
 
 **Location**: `Applications/TestingConsole/`
 
-## Running Examples
+# Running Examples
 
-### Basic Steps
+## Basic Steps
 
 1. Open the solution and set as default project 'TestingConsole`
 2. Find the example you want to run in 'Program.cs'
@@ -16,9 +15,9 @@
 4. Install required dependencies (if any)
 5. Build and run
 
-## Available Examples
+# Available Examples
 
-### 1. OpenFace Integration
+## 1. OpenFace Integration
 
 **Purpose**: Face detection, landmark extraction, and face blurring
 
@@ -73,7 +72,7 @@ static void OpenFace()
 
 ---
 
-### 2. WebRTC Streaming
+## 2. WebRTC Streaming
 
 **Purpose**: Stream video and audio via WebRTC to web browsers
 
@@ -81,7 +80,7 @@ static void OpenFace()
 - ffmpeg binaries in specified path
 - WebRTC browser client
 
-#### Simple Video/Audio Streaming
+### Simple Video/Audio Streaming
 
 ```csharp
 static void WebRTCVideoAudio()
@@ -106,7 +105,7 @@ static void WebRTCVideoAudio()
 }
 ```
 
-#### Full WebRTC with Data Channels
+### Full WebRTC with Data Channels
 
 ```csharp
 static void FullWebRTC()
@@ -163,7 +162,7 @@ static void FullWebRTC()
 
 ---
 
-### 4. Body Tracking with Analysis
+## 4. Body Tracking with Analysis
 
 **Purpose**: Kinect Azure body tracking with gesture and posture detection
 
@@ -240,7 +239,7 @@ Body 2 - Posture: Standing
 
 ---
 
-### 5. Ollama AI Integration
+## 5. Ollama AI Integration
 
 **Purpose**: Large language model integration for conversational AI
 
@@ -295,7 +294,7 @@ multimodal data capture and processing in collaborative environments...
 
 ---
 
-### 6. Lab Streaming Layer (LSL)
+## 6. Lab Streaming Layer (LSL)
 
 **Purpose**: Integration with LSL for physiological sensors
 
@@ -379,7 +378,7 @@ while (running)
 ---
 
 
-### 8. PLUME File Integration
+## 8. PLUME File Integration
 
 **Purpose**: Parse and import PLUME recording files
 
@@ -423,7 +422,7 @@ static void PlumeSample()
 
 ---
 
-### 9. RendezVous Pipeline Example
+## 9. RendezVous Pipeline Example
 
 **Purpose**: Full RendezVous pipeline with topic transformers
 
@@ -493,16 +492,16 @@ static void CommandReceived(string source, Message<(Command, string)> message)
 ```
 
 
-## Debugging Examples
+# Debugging Examples
 
-### Enable Detailed Logging in DatasetPipeline
+## Enable Detailed Logging in DatasetPipeline
 
 ```csharp
 configuration.Debug = true;
 configuration.Diagnostics = DatasetPipeline.DiagnosticsMode.Store;
 ```
 
-### Monitor Pipeline Events
+## Monitor Pipeline Events
 
 ```csharp
 p.PipelineRun += (s, e) => Console.WriteLine("Pipeline started");

@@ -1,6 +1,4 @@
-# PsiStudio Modifications
-
-## Introduction
+# Introduction
 
 This document describes the architectural modifications made to the Microsoft.Psi.PsiStudio application and its dependencies. The modifications are organized into three main features: **PsiStudio Pipeline**, **PsiStudio Network**, and **External Viewer**. These enhancements enable PsiStudio to support pipeline plugin management, network streaming capabilities, and external viewer integration for advanced visualization workflows.
 The three feature modifications provide PsiStudio with:
@@ -14,17 +12,17 @@ All thoses modifications can be found in the [fork](https://github.com/SaacPSI/p
 
 ---
 
-## Part 1: PsiStudio Pipeline
+# Part 1: PsiStudio Pipeline
 
-### Overview
+## Overview
 
 The PsiStudio Pipeline feature provides a framework for loading, managing, and executing pipeline plugins within PsiStudio. This allows users to run custom data processing pipelines directly within the visualization environment.
 
 [[/images/Menu.png]]
 
-### Core Components
+## Core Components
 
-#### 1.1 IPsiStudioPipeline Interface
+### 1.1 IPsiStudioPipeline Interface
 **File:** `Sources\Tools\PsiStudio\Microsoft.Psi.PsiStudio\PipelinePlugin\IPsiStudioPipeline.cs`
 
 This interface defines the contract that all pipeline plugins must implement:
@@ -53,7 +51,7 @@ Interface: IPsiStudioPipeline
 - Supply layout and annotation schemas
 - Handle UI interactions
 
-#### 1.2 PsiStudioPipelineAssemblyHandler
+### 1.2 PsiStudioPipelineAssemblyHandler
 **File:** `Sources\Tools\PsiStudio\Microsoft.Psi.PsiStudio\PipelinePlugin\PsiStudioPipelineAssemblyHandler.cs`
 
 This class  acts as a bridge between PsiStudio and loaded pipeline assemblies:
@@ -80,7 +78,7 @@ PsiStudioPipelineAssemblyHandler
     └── GetAnnotation()
 ```
 
-#### 1.3 PiplinePluginsWindow
+### 1.3 PiplinePluginsWindow
 **File:** `Sources\Tools\PsiStudio\Microsoft.Psi.PsiStudio\PipelinePlugin\PiplinePluginsWindow.xaml.cs`
 
 This WPF window provides the user interface for selecting and loading pipeline plugins:
@@ -99,9 +97,9 @@ This WPF window provides the user interface for selecting and loading pipeline p
 
 [[/images/PipelinePluginBrowser.png]]
 
-### Integration with MainWindowViewModel
+## Integration with MainWindowViewModel
 
-#### 1.4 Modifications to MainWindowViewModel.cs
+### 1.4 Modifications to MainWindowViewModel.cs
 
 The MainWindowViewModel has been extended to manage pipeline plugin lifecycle:
 
@@ -143,9 +141,9 @@ User Selects Plugin
 
 [[/images/AdditionalPipelinePlugins.png]]
 
-### Integration with PsiStudioSettings
+## Integration with PsiStudioSettings
 
-#### 1.5 Modifications to PsiStudioSettings.cs
+### 1.5 Modifications to PsiStudioSettings.cs
 
 The settings class has been extended to persist pipeline plugin preferences:
 
@@ -161,9 +159,9 @@ public List<string> AdditionalPlugins { get; set; } = new ();
 </AdditionalPlugins>
 ```
 
-### Integration with PsiStudioSettingsViewModel
+## Integration with PsiStudioSettingsViewModel
 
-#### 1.6 Modifications to PsiStudioSettingsViewModel.cs
+### 1.6 Modifications to PsiStudioSettingsViewModel.cs
 
 The settings view model provides UI binding for plugin management:
 
@@ -179,7 +177,7 @@ public List<string> AdditionalPipelineAssembliesAsStringList { get; set; }
 - Detects changes to pipeline plugins list
 - Triggers application restart requirement if plugins change
 
-### Data Flow Diagram
+## Data Flow Diagram
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -204,16 +202,16 @@ public List<string> AdditionalPipelineAssembliesAsStringList { get; set; }
 
 ---
 
-## Part 2: PsiStudio Network
+# Part 2: PsiStudio Network
 
-### Overview
+## Overview
 
 The PsiStudio Network feature enables streaming of data from remote \Psi Stores over TCP/IP networks. This allows distributed data collection, processing, and visualization across multiple machines.
 It does not provide any pipeline execution capabilities but only the network streaming.
 
-### Core Components
+## Core Components
 
-#### 2.1 Network Architecture
+### 2.1 Network Architecture
 
 **Directory:** `Sources\Tools\PsiStudio\Microsoft.Psi.PsiStudio\Network\`
 
@@ -231,7 +229,7 @@ Network Subsystem
 └── IActivableStreamVisualizationObject
 ```
 
-#### 2.2 NetworkStreamsManager
+### 2.2 NetworkStreamsManager
 **File:** `Sources\Tools\PsiStudio\Microsoft.Psi.PsiStudio\Network\NetworkStreamsManager.cs`
 
 Central manager for network streaming operations:
@@ -254,7 +252,7 @@ public class NetworkStreamsManager
 }
 ```
 
-#### 2.3 PsiStudioNetworkSettings
+### 2.3 PsiStudioNetworkSettings
 **File:** `Sources\Tools\PsiStudio\Microsoft.Psi.PsiStudio\Network\PsiStudioNetworkSettings.cs`
 
 Configuration container for network parameters:
@@ -273,7 +271,7 @@ public class PsiStudioNetworkSettings
 
 [[/images/NetworkSettings.png]]
 
-#### 2.4 NetworkConfigurationWindow
+### 2.4 NetworkConfigurationWindow
 **File:** `Sources\Tools\PsiStudio\Microsoft.Psi.PsiStudio\Network\NetworkConfigurationWindow.xaml.cs`
 
 WPF window for network configuration:
@@ -287,7 +285,7 @@ WPF window for network configuration:
 **UI Elements:**
 
 
-#### 2.5 PsiStudioNetworkInfo
+### 2.5 PsiStudioNetworkInfo
 **File:** `Sources\Tools\PsiStudio\Microsoft.Psi.PsiStudio\Network\PsiStudioNetworkInfo.cs`
 
 Data structure representing network-streamed information:
@@ -302,7 +300,7 @@ public class PsiStudioNetworkInfo
 }
 ```
 
-#### 2.6 NetworkedStreamValueVisualisationObject<TData>
+### 2.6 NetworkedStreamValueVisualisationObject<TData>
 **File:** `Sources\Tools\PsiStudio\Microsoft.Psi.PsiStudio\Network\NetworkedStreamValueVisualisationObject{TData}.cs`
 
 Generic object for network-streamed streams:
@@ -315,9 +313,9 @@ Generic object for network-streamed streams:
 - Update based on PsiStudio time cursor
 - Handle type-specific rendering logic
 
-### Integration with MainWindowViewModel
+## Integration with MainWindowViewModel
 
-#### 2.7 Modifications to MainWindowViewModel.cs
+### 2.7 Modifications to MainWindowViewModel.cs
 
 Network management is integrated into the main view model:
 
@@ -354,7 +352,7 @@ private void OpenDataset(Dataset dataset)
 - User is prompted to choose which system to use
 - Proper cleanup of inactive system
 
-### Data Flow Diagram
+## Data Flow Diagram
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -384,7 +382,7 @@ private void OpenDataset(Dataset dataset)
         └──────────────────────────────┘
 ```
 
-### Stream Type Support
+## Stream Type Support
 
 The network subsystem supports any stream types through loading assemblies containings classes for serializing and deserializing with three methods `GetFormat`, `Write` & `Read`. Thoses (de)serializing are loaded throught the Addional Assemblies mechanism. 
 The exception for stream types is Audio stream that are managed throught the pipeline insode the navigator to make sure that the audio is correct (see Navigator.cs:902).
@@ -393,15 +391,15 @@ The exception for stream types is Audio stream that are managed throught the pip
 
 ---
 
-## Part 3: External Viewer
+# Part 3: External Viewer
 
-### Overview
+## Overview
 
 The External Viewer feature enables visualization of streams using external applications or specialized visualization components. This provides flexibility for domain-specific visualization requirements that exceed built-in capabilities.
 
-### Core Components
+## Core Components
 
-#### 3.1 ExternalApplicationVisualizationPanel
+### 3.1 ExternalApplicationVisualizationPanel
 **File:** `Sources\Visualization\Microsoft.Psi.Visualization.Windows\VisualizationPanels\ExternalApplicationVisualizationPanel.cs`
 
 A specialized visualization panel that hosts external viewers:
@@ -426,7 +424,7 @@ public class ExternalApplicationVisualizationPanel : VisualizationPanel
 }
 ```
 
-#### 3.2 ExternalApplicationPanelView
+### 3.2 ExternalApplicationPanelView
 **File:** `Sources\Visualization\Microsoft.Psi.Visualization.Windows\Views\ExternalApplicationPanelView.xaml.cs`
 
 WPF view for the external viewer panel:
@@ -438,7 +436,7 @@ WPF view for the external viewer panel:
 - Show connection status
 
 
-#### 3.3 Modification of InstantVisualizationPlaceholderPanel
+### 3.3 Modification of InstantVisualizationPlaceholderPanel
 **File:** `Sources\Visualization\Microsoft.Psi.Visualization.Windows\VisualizationPanels\InstantVisualizationPlaceholderPanel.cs`
 
 A placeholder panel in instant visualization containers, adding a context menu item to load the external viewer:
@@ -457,7 +455,7 @@ A placeholder panel in instant visualization containers, adding a context menu i
 
 [[/images/ExternalViewer.png]]
 
-#### 3.4 VisualizationContext Extensions
+### 3.4 VisualizationContext Extensions
 **File:** `Sources\Visualization\Microsoft.Psi.Visualization.Windows\VisualizationContext.cs`
 
 The VisualizationContext has been extended to support external viewers:
@@ -474,9 +472,9 @@ public class VisualizationContext
 }
 ```
 
-### Integration with MainWindowViewModel
+## Integration with MainWindowViewModel
 
-#### 3.5 Modifications to MainWindowViewModel.cs
+### 3.5 Modifications to MainWindowViewModel.cs
 
 The main view model has been extended for external viewer support:
 
@@ -495,7 +493,7 @@ private void OnLoadExternalViewer(object sender, EventArgs e)
 }
 ```
 
-### SelectExternalViewerWindow
+## SelectExternalViewerWindow
 
 **File:** `Sources\Visualization\Microsoft.Psi.Visualization.Windows\Windows\SelectExternalViewerWindow.xaml.cs`
 
@@ -510,7 +508,7 @@ Dialog for selecting external viewer applications:
 **UI Layout:**
 [[/images/ExternalViewerBrowser.png]]
 
-### Data Flow for External Viewer
+## Data Flow for External Viewer
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -548,7 +546,7 @@ Dialog for selecting external viewer applications:
         └───────────────────────────────────────┘
 ```
 
-### Stream Compatibility
+## Stream Compatibility
 
 External viewers can be associated with specific stream types:
 
@@ -576,7 +574,7 @@ External viewers can be associated with specific stream types:
           }
 ```
 
-### Concurrency, Thread Safety & Limitations
+## Concurrency, Thread Safety & Limitations
 
 All components handle concurrent operations safely:
 
