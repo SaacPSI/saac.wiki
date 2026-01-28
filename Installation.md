@@ -1,4 +1,4 @@
-# Installation Guide
+﻿# Installation Guide
 
 This guide will help you set up the SAAC development environment and build the project.
 
@@ -221,36 +221,36 @@ nuget restore SAAC.sln
 # Rebuild
 msbuild SAAC.sln /p:Configuration=Debug
 ```
-
+ 
 ## Folder Structure After Installation
 
 ```
 C:\Dev\
-??? psi\                          # Microsoft Psi fork
-?   ??? Sources\
-?   ?   ??? Psi\                 # Core Psi
-?   ?   ??? PsiStudio\           # PsiStudio application
-?   ??? builds\
-?       ??? PsiPackages\         # NuGet packages output
-?
-??? saac\                         # SAAC framework
-    ??? Applications\
-    ?   ??? VideoRemoteApp\
-    ?   ??? CameraRemoteApp\
-    ?   ??? WhisperRemoteApp\
-    ?   ??? ServerApplication\
-    ??? Components\
-    ?   ??? PipelineServices\
-    ?   ??? AudioRecording\
-    ?   ??? ...
-    ??? Interop\
-    ?   ??? OpenFaceInterop\
-    ?   ??? BiopacInterop\
-    ?   ??? ...
-    ??? Dependencies\             # Third-party native libraries
-        ??? OpenFace\
-        ??? Nuitrack\
-        ??? ...
+├── psi\                          # Microsoft Psi fork
+│   ├── Sources\
+│   │   ├── Psi\                 # Core Psi
+│   │   └── PsiStudio\           # PsiStudio application
+│   └── builds\
+│       └── PsiPackages\         # NuGet packages output
+│
+└── saac\                         # SAAC framework
+    ├── Applications\
+    │   ├── VideoRemoteApp\
+    │   ├── CameraRemoteApp\
+    │   ├── WhisperRemoteApp\
+    │   └── ServerApplication\
+    ├── Components\
+    │   ├── PipelineServices\
+    │   ├── AudioRecording\
+    │   └── ...
+    ├── Interop\
+    │   ├── OpenFaceInterop\
+    │   ├── BiopacInterop\
+    │   └── ...
+    └── Dependencies\             # Third-party native libraries
+        ├── OpenFace\
+        ├── Nuitrack\
+        └── ...
 ```
 
 ## Getting Help
