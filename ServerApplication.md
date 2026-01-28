@@ -54,8 +54,6 @@
 
 The ServerApplication window is organized into three tabs: **Overview**, **Configuration**, and **Annotation**.
 
-[[/images/ServerApplication_MainWindow.png]]
-
 ### Tab 1: Overview
 
 [[/images/ServerApplication_OverviewTab.png]]
