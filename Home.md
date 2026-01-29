@@ -2,6 +2,8 @@
 
 The SAAC wiki contains the documentation for the System As A Collaborator framework. Please use the sidebar to navigate through the documentation. If you would like to make edits, please fork the repository and send a pull request.
 
+[[images\SAAC.png]]
+
 # A Quick Overview
 
 System As A Collaborator (abbreviated as SAAC) is an open, extensible framework built on top of Microsoft \\psi for modeling, capturing, and augmenting collaborative activities in Extended Reality (XR) environments. The framework enables researchers and developers to build multimodal, integrative-AI systems that operate with different types of streaming data including video, audio, body tracking, physiological sensors, and speech recognition.
