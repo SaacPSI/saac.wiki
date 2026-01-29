@@ -80,7 +80,7 @@ The Overview tab provides real-time monitoring and control of connected processe
 │   └─ Streams: FullScreen, TopLeft, TopRight              │
 │                                                          │
 │ CameraApp1          ● Running                            │
-│   └─ Streams: Camera1, Camera2                           │
+│   └─ Streams: RGB                                        │
 │                                                          │
 │ WhisperApp          ● Running                            │
 │   └─ Streams: Audio, Transcription                       │
