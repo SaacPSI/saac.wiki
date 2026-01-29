@@ -2,7 +2,7 @@
 
 The SAAC wiki contains the documentation for the System As A Collaborator framework. Please use the sidebar to navigate through the documentation. If you would like to make edits, please fork the repository and send a pull request.
 
-[[images\SAAC.png]]
+[[/images/SAAC.png]]
 
 # A Quick Overview
 
