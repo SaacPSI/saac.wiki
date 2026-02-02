@@ -47,11 +47,11 @@ cd psi
 
 # Build the solution
 # Option 1: Using Visual Studio
-# Open Sources\Psi\Psi.sln in Visual Studio
+# Open Psi.sln in Visual Studio
 # Build the solution (Ctrl+Shift+B)
 
 # Option 2: Using MSBuild from command line
-msbuild Sources\Psi\Psi.sln /p:Configuration=Release
+msbuild Psi.sln /p:Configuration=Release
 ```
 
 The build will output NuGet packages to `builds/PsiPackages`.
