@@ -9,7 +9,8 @@ In the _Visual Studio Installer_:
    - **Workload tab**: .NET desktop development
    - **Workload tab**: Desktop development with C++
    - **Component tab**: .NET Framework 4.8 SDK and targeting pack
-   - **Component tab**: C++ ATL build tools
+   - **Component tab**: C++ ATL for x64/x86 build tools (14.50 or lastest)
+   - **Component tab**: C++ ATL with Spectre mitigations for x64/x86 (14.50 or latest)
 
 ## 2. Git
    - For cloning repositories
