@@ -2,30 +2,29 @@
 
 This guide will help you set up the SAAC development environment and build the project.
 
-## Prerequisites
+# Required Software Installation
 
-### Required Software
+## 1. Visual Studio 2022 or 2026
+In the _Visual Studio Installer_:
+   - **Workload tab**: .NET desktop development
+   - **Workload tab**: Desktop development with C++
+   - **Component tab**: .NET Framework 4.8 SDK and targeting pack
+   - **Component tab**: C++ ATL build tools
 
-1. **Visual Studio 2022 or 2026**
-   - Workload: .NET desktop development
-   - Workload: Desktop development with C++
-   - Component: .NET Framework 4.8 SDK and targeting pack
-   - Component: ATl build tools and librairies
-
-2. **Git**
+## 2. Git
    - For cloning repositories
 
-3. **Windows 10/11**
+## 3. Windows 10/11
    - Required for WPF applications and some components
 
-### Optional Software
+## 4. Optional Software
 
 - **PsiStudio** - For visualizing and analyzing Psi data stores
 - **Unity** - If using Unity integration components
 
-## Step-by-Step Installation
+# Step-by-Step Psi installation
 
-### 1. Clone the Psi Repository
+## 1. Clone the Psi Repository
 
 SAAC depends on a modified fork of Microsoft Psi.
 
