@@ -366,13 +366,15 @@ Controls how sessions are created and named:
 
 Provides advanced stream organization, primarily used for **Dictionary Store Mode**. This JSON file maps individual streams to custom store names, allowing flexible data organization.
 It include stream definitions like topic, type, classFormat, and streamToStore for Unity application as their are technical limitations.
-A folder containing the DLL with serializations classes (if needed) should be present as following:
+ A folder containing the DLL with serializations classes (if needed) should be present as following:
 
+```
 Configs\
-├─ experiment.json            
-└─ experiment\  
-             ├─ experiment.dll
-             ├─ ...
+├─ experiment.json 
+└─ experiment\
+    ├─ experiment.dll 
+    ├─ ...
+```
 
 **Purpose**:
 - Group related streams into custom stores

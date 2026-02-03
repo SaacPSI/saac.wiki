@@ -56,6 +56,7 @@ msbuild Psi.sln /p:Configuration=Release
 ```
 
 The build will output NuGet packages to `builds/PsiPackages`.
+**!!!You must build Psi NuGet packages in Release mode.!!!**
 
 ### 3. Configure NuGet Package Source
 
