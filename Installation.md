@@ -59,6 +59,9 @@ The build will output NuGet packages to `builds/PsiPackages`.
 
 **!!! You must build Psi NuGet packages in Release mode !!!**
 
+You do not need to have a complete successfull solution build to have the NuGet packages.
+For more information about building \\psi visit their [wiki](https://github.com/microsoft/psi/wiki/Building-the-Codebase).
+
 ### 3. Configure NuGet Package Source
 
 Add the Psi package output directory to your NuGet sources:
@@ -109,6 +112,7 @@ nuget restore SAAC.sln
 ```bash
 # Option 1: Using Visual Studio
 # Open SAAC.sln
+# Change target build form **AnyCPU** to **x64**
 # Build Solution (Ctrl+Shift+B)
 
 # Option 2: Using MSBuild
@@ -122,10 +126,10 @@ msbuild SAAC.sln /p:Configuration=Release
 
 Check that key applications build successfully:
 
-1. **ServerApplication**: `build\bin\ServerApplication\Debug\ServerApplication.exe`
-2. **VideoRemoteApp**: `build\bin\VideoRemoteApp\Debug\VideoRemoteApp.exe`
-3. **CameraRemoteApp**: `build\bin\CameraRemoteApp\Debug\CameraRemoteApp.exe`
-4. **WhisperRemoteApp**: `build\bin\WhisperRemoteApp\Debug\WhisperRemoteApp.exe`
+1. **ServerApplication**: `build\bin\ServerApplication\x64\Debug\ServerApplication.exe`
+2. **VideoRemoteApp**: `build\bin\VideoRemoteApp\x64\Debug\VideoRemoteApp.exe`
+3. **CameraRemoteApp**: `build\bin\CameraRemoteApp\x64\Debug\CameraRemoteApp.exe`
+4. **WhisperRemoteApp**: `build\bin\WhisperRemoteApp\x64\Debug\WhisperRemoteApp.exe`
 
 ## Component-Specific Setup
 
