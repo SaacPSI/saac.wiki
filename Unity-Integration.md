@@ -214,7 +214,6 @@ The package includes modified Psi DLLs built from commit `d08fdd34f6957a92a6343d
    - Validate References: ✅
    - CPU: Any CPU
    - OS: Any OS
-   - Don't process: ✅
 
    This prevents conflicts with Unity's built-in async support.
 
@@ -373,7 +372,7 @@ public class PsiExporterPosition : PsiExporter<System.Numerics.Vector3>
 1. Attach `PsiExporterPosition` to any GameObject
 2. Set `TopicName` to unique identifier (e.g., "PlayerPosition")
 3. Set `DataPerSecond` (0 = every frame, 10 = 10 times per second)
-4. Select `ExportType` (TCPWriter for Android, HighFrequency otherwise)
+4. Select `ExportType` (TCPWriter by default, HighFrequency may not work with mono-compilation).
 
 ### Example 2: Matrix4x4 Exporter
 
