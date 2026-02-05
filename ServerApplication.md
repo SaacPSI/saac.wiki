@@ -530,6 +530,17 @@ The Annotation tab configures the web-based annotation interface for live labeli
 - Opens in any modern web browser
 - Real-time updates via WebSocket
 
+**URL configuration**
+You may have an access denied at start, if the application does not have the permission to listen at the given URL.
+- You can run the application in admin mode.
+- You can run a Windows command to give permission:
+
+` netsh http add urlacl url=http://{IP}:{Port}/ user=Everyone`
+
+Where:
+- {IP} is set in the Configuration tab **RendezVous Host**
+- {Port} is the **Annotation Port** 
+
 **Annotation Workflow**:
 ```
 1. Configure annotation settings
