@@ -11,7 +11,7 @@
 * [WhisperRemoteApp](WhisperRemoteApp)
 
 ## 🔧 Integration & Tools
-* [Replay](ReplayPipeline-Guid)
+* [Replay](ReplayPipeline-Guide)
 * [Unity Integration](Unity-Integration)
 * [PsiStudio Modifications](PsiStudio-Modifications)
 
