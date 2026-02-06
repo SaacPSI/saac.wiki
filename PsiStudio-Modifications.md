@@ -506,6 +506,7 @@ Dialog for selecting external viewer applications:
 - Confirm selection
 
 **UI Layout:**
+
 [[/images/ExternalViewerBrowser.png]]
 
 ## Data Flow for External Viewer
@@ -542,7 +543,7 @@ Dialog for selecting external viewer applications:
                      │
         ┌────────────▼──────────────────────────┐
         │ External Viewer Process               │
-        │ (receives data via IPC)               │
+        │ (receives data via RendezVous)        │
         └───────────────────────────────────────┘
 ```
 
