@@ -789,19 +789,509 @@ To test your C++ client:
 3. Monitor the server logs for connection events
 4. Send test messages and verify they're received on the server
 
+## Server Application Integration
+
+The SAAC Server Application (`ServerApplication`) provides a complete implementation of WebSocket-based data streaming with dynamic topic configuration through JSON files.
+
+### Architecture Overview
+
+The Server Application uses `WebSocketsManager` to:
+1. Accept WebSocket connections from remote clients
+2. Dynamically create \\psi pipelines for each connection
+3. Route messages to appropriate deserializers based on topic configuration
+4. Store incoming data streams to the \\psi dataset
+
+### Configuration Structure
+
+Topics are defined in JSON configuration files that specify the message type, serialization format, and storage settings.
+
+#### JSON Configuration Format
+
+```json
+[
+  {
+    "Topic": "sensor-data",
+    "Type": "MyNamespace.SensorData, MyAssembly",
+    "ClassFormat": "SensorDataFormat",
+    "StreamToStore": "SensorStream"
+  },
+  {
+    "Topic": "camera-feed",
+    "Type": "MyNamespace.ImageData, MyAssembly",
+    "ClassFormat": "ImageDataFormat",
+    "StreamToStore": "CameraStream"
+  }
+]
+```
+
+**Configuration Properties**:
+- **Topic**: The WebSocket topic name used in the URL (`/ws/{topic}`)
+- **Type**: Fully qualified .NET type name for the message data
+- **ClassFormat**: Name of the `IPsiFormat` implementation for serialization/deserialization
+- **StreamToStore**: Name of the stream in the \\psi store
+
+#### Configuration Loading
+
+Topics are loaded from JSON files in the external configuration directory:
+
+```csharp
+// Set external configuration directory
+this.ExternalConfigurationDirectory = @"C:\SAAC\Config\Topics";
+
+// Configuration files structure:
+// C:\SAAC\Config\Topics\
+//   ├── MyTopics.json
+//   └── MyTopics\
+//       └── MyTopics.dll  (assembly with types and formats)
+```
+
+The application loads:
+1. All `*.json` files from the configuration directory
+2. Corresponding assemblies with matching names
+3. Type and format definitions for each topic
+
+### WebSocket Setup in ServerApplication
+
+#### Initialization Process
+
+The `SetupWebSocketsAndAnnotations()` method creates the WebSocket manager during pipeline setup:
+
+```csharp
+private void SetupWebSocketsAndAnnotations()
+{
+    // Build WebSocket address list
+    List<string> addresses = new List<string>() 
+    { 
+        $"http://{this.Configuration.RendezVousHost}:{this.AnnotationPort}/ws/" 
+    };
+
+    if (!this.IsAnnotationEnabled)
+    {
+        // Create basic WebSocket manager
+        this.websocketManager = new Microsoft.Psi.Interop.Transport.WebSocketsManager(
+            isServer: true, 
+            addresses, 
+            restrictToSecure: false);
+
+        // Start with pipeline
+        this.pipeline.PipelineRun += (s, e) =>
+        {
+            this.websocketManager?.Start((dt) => { });
+        };
+
+        // Dispose with pipeline
+        this.pipeline.ComponentCompleted += (s, e) =>
+        {
+            this.websocketManager?.Dispose();
+        };
+    }
+    else
+    {
+        // Create annotation-enabled HTTP server
+        addresses.Add($"http://{this.Configuration.RendezVousHost}:{this.AnnotationPort}/");
+
+        this.websocketManager = new SAAC.AnnotationsComponents.HTTPAnnotationsComponent(
+            this.server, 
+            addresses, 
+            this.AnnotationSchemaDirectory, 
+            this.AnnotationWebPage);
+    }
+
+    // Subscribe to new connections
+    this.websocketManager.OnNewWebSocketConnectedHandler += this.OnWebsocketConnection;
+}
+```
+
+#### Connection Handling
+
+When a client connects, the `OnWebsocketConnection` handler creates a dynamic pipeline:
+
+```csharp
+private void OnWebsocketConnection(object sender, (string, string, Uri) e)
+{
+    var (remoteName, topic, uri) = e;
+
+    // Skip annotation topic or unknown topics
+    if (topic == "annotation" || !this.configuration.TopicsTypes.ContainsKey(topic))
+    {
+        return;
+    }
+
+    // Create or get sub-pipeline for this client-topic combination
+    Pipeline pipeline = this.server.GetOrCreateSubpipeline($"{remoteName}-{topic}");
+
+    // Get the deserializer for this topic's type
+    var messageType = this.configuration.TopicsTypes[topic];
+    var deserializer = this.configuration.TypesSerializers[messageType].GetFormat();
+
+    // Create WebSocket source component
+    var source = this.websocketManager.ConnectWebsocketSource<string>(
+        pipeline, 
+        deserializer, 
+        remoteName, 
+        topic, 
+        useSourceTime: false);
+
+    // Create connector and store for persisting data
+    this.server.CreateConnectorAndStore(
+        topic, 
+        remoteName, 
+        this.server.CurrentSession, 
+        pipeline, 
+        typeof(string), 
+        source);
+
+    // Start the pipeline asynchronously
+    pipeline.RunAsync();
+}
+```
+
+### Complete Setup Example
+
+#### Step 1: Create Configuration Files
+
+**File: `MyTopics.json`**
+```json
+[
+  {
+    "Topic": "pose-data",
+    "Type": "MyApp.Data.PoseData, MyApp.Data",
+    "ClassFormat": "PoseDataFormat",
+    "StreamToStore": "HumanPose"
+  },
+  {
+    "Topic": "audio-stream",
+    "Type": "Microsoft.Psi.Audio.AudioBuffer, Microsoft.Psi.Audio",
+    "ClassFormat": "AudioFormat",
+    "StreamToStore": "Audio"
+  }
+]
+```
+
+**File: `MyTopics\MyTopics.dll`** - Contains:
+```csharp
+namespace MyApp.Data
+{
+    public class PoseData
+    {
+        public float X { get; set; }
+        public float Y { get; set; }
+        public float Z { get; set; }
+    }
+
+    public class PoseDataFormat : IPsiFormat
+    {
+        public IFormatSerializer GetSerializer()
+        {
+            // Implementation
+        }
+
+        public IFormatDeserializer GetDeserializer()
+        {
+            // Implementation
+        }
+    }
+}
+```
+
+#### Step 2: Configure Server Application
+
+In the Server Application UI:
+1. Set **External Configuration Directory** to the folder containing JSON files
+2. Set **Annotation Port** (default: 8080)
+3. Configure **Dataset Path** for data storage
+4. Click **Start** to initialize the server
+
+#### Step 3: Connect Clients
+
+Clients connect using the configured topics:
+
+**URL Format:**
+```
+ws://<server-host>:<port>/ws/<topic>?name=<client-name>
+```
+
+**Examples:**
+```
+ws://localhost:8080/ws/pose-data?name=UnrealClient1
+ws://192.168.1.100:8080/ws/audio-stream?name=MobileDevice
+```
+
+### Dynamic Pipeline Creation
+
+For each incoming connection, the system:
+
+1. **Validates the Topic**: Checks if the topic exists in the loaded configuration
+2. **Creates Sub-Pipeline**: A dedicated pipeline for this client-topic pair
+3. **Instantiates WebSocketSource**: Uses the configured deserializer
+4. **Creates Storage**: Connects the source to the \\psi dataset store
+5. **Starts Pipeline**: Begins receiving and storing data
+
+**Pipeline Naming Convention:**
+```
+{remoteName}-{topic}
+```
+
+**Example:** `UnrealClient1-pose-data`
+
+### Server Application UI Configuration
+
+The Server Application provides a UI for managing WebSocket settings:
+
+#### Configuration Tab Settings
+
+```csharp
+// WebSocket configuration properties
+public uint AnnotationPort { get; set; } = 8080;
+public bool IsAnnotationEnabled { get; set; } = false;
+public string AnnotationSchemaDirectory { get; set; } = "";
+public string AnnotationWebPage { get; set; } = "";
+public string ExternalConfigurationDirectory { get; set; } = "";
+```
+
+#### Saving Configuration
+
+Settings are persisted to application settings:
+
+```csharp
+Properties.Settings.Default.AnnotationPort = this.AnnotationPort;
+Properties.Settings.Default.IsAnnotationEnabled = this.IsAnnotationEnabled;
+Properties.Settings.Default.AnnotationSchemasPath = this.AnnotationSchemaDirectory;
+Properties.Settings.Default.AnnotationHtmlPage = this.AnnotationWebPage;
+Properties.Settings.Default.ExternalConfigurationDirectory = this.ExternalConfigurationDirectory;
+Properties.Settings.Default.Save();
+```
+
+### Advanced Features
+
+#### Multiple Topics per Client
+
+A client can connect to multiple topics simultaneously:
+
+```csharp
+// Connect to different topics with the same client name
+ws://localhost:8080/ws/pose-data?name=MyApp
+ws://localhost:8080/ws/audio-stream?name=MyApp
+ws://localhost:8080/ws/sensor-data?name=MyApp
+```
+
+Each connection creates a separate sub-pipeline:
+- `MyApp-pose-data`
+- `MyApp-audio-stream`
+- `MyApp-sensor-data`
+
+#### Type Resolution
+
+The application resolves types from multiple sources:
+
+1. **System Types**: Built-in .NET types
+2. **Loaded Assemblies**: Types from configuration assemblies
+3. **Referenced Assemblies**: Types from project references
+
+```csharp
+private Type? ResolveType(string typeName)
+{
+    // Try direct resolution
+    var type = Type.GetType(typeName);
+    if (type != null) return type;
+
+    // Search in all loaded assemblies
+    foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+    {
+        type = asm.GetType(typeName);
+        if (type != null) return type;
+    }
+
+    return null;
+}
+```
+
+#### Format Resolution
+
+Formats must implement `IPsiFormat`:
+
+```csharp
+private Type? ResolvePsiFormatType(string formatClassName, List<Type> loadedTypes)
+{
+    // Check loaded types first
+    var type = loadedTypes.FirstOrDefault(t => 
+        t.Name == formatClassName && 
+        typeof(IPsiFormat).IsAssignableFrom(t));
+
+    if (type != null) return type;
+
+    // Search in all assemblies
+    foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+    {
+        type = asm.GetTypes().FirstOrDefault(t =>
+            t.Name == formatClassName &&
+            typeof(IPsiFormat).IsAssignableFrom(t));
+
+        if (type != null) return type;
+    }
+
+    return null;
+}
+```
+
+### Data Storage
+
+Incoming data is stored in the \\psi dataset using the configured stream name:
+
+```csharp
+this.server.CreateConnectorAndStore(
+    topic,              // Topic identifier
+    remoteName,         // Client identifier
+    session,            // Current session
+    pipeline,           // Sub-pipeline
+    messageType,        // Data type
+    source);            // WebSocket source
+
+// Result: Data stored in partition {remoteName} under stream {StreamToStore}
+```
+
+**Store Structure:**
+```
+Dataset/
+  └── Session/
+      └── UnrealClient1.psi/
+          ├── HumanPose_000000.psi     (pose-data)
+          ├── Audio_000000.psi         (audio-stream)
+          └── Catalog_000000.psi
+```
+
+### Lifecycle Management
+
+#### Startup Sequence
+
+1. Load configuration from settings
+2. Load external topic configurations
+3. Initialize RendezVous pipeline
+4. Setup WebSocket manager
+5. Subscribe to connection events
+6. Start HTTP listener
+7. Enable device connections
+
+#### Shutdown Sequence
+
+1. Stop accepting new connections
+2. Dispose WebSocket manager
+3. Save dataset
+4. Dispose RendezVous pipeline
+5. Stop status monitoring
+
+```csharp
+private void Stop()
+{
+    // Stop WebSocket manager
+    if (this.websocketManager != null)
+    {
+        try
+        {
+            this.AddLog("Stopping annotations component");
+            this.websocketManager = null;
+        }
+        catch (Exception ex)
+        {
+            this.AddLog($"Error stopping annotations: {ex.Message}");
+        }
+    }
+
+    // Save and cleanup
+    this.server?.Dataset?.Save();
+    this.server?.Dispose();
+    this.StopStatusMonitoring();
+}
+```
+
+### Practical Example: Complete Workflow
+
+#### Scenario: Streaming Pose Data from Unreal Engine
+
+**1. Create Format Class (C#)**
+```csharp
+public class UnrealPoseFormat : IPsiFormat
+{
+    public IFormatSerializer GetSerializer()
+    {
+        return new JsonFormatSerializer();
+    }
+
+    public IFormatDeserializer GetDeserializer()
+    {
+        return new JsonFormatDeserializer();
+    }
+}
+
+[Serializable]
+public class UnrealPose
+{
+    public string BoneName { get; set; }
+    public Vector3 Position { get; set; }
+    public Quaternion Rotation { get; set; }
+}
+```
+
+**2. Create Configuration (JSON)**
+```json
+[
+  {
+    "Topic": "unreal-pose",
+    "Type": "MyApp.UnrealPose, MyApp",
+    "ClassFormat": "UnrealPoseFormat",
+    "StreamToStore": "UnrealPoseData"
+  }
+]
+```
+
+**3. Configure Server**
+- External Config Directory: `C:\SAAC\Config`
+- Annotation Port: `8080`
+- Dataset Path: `C:\SAAC\Data`
+- Start Server
+
+**4. Connect from Unreal (C++)**
+```cpp
+AWebSocketClient* Client = GetWorld()->SpawnActor<AWebSocketClient>();
+Client->Connect(
+    TEXT("ws://localhost:8080"), 
+    TEXT("unreal-pose"), 
+    TEXT("UnrealPlayer1"));
+
+// Send pose data
+FString poseJson = FString::Printf(
+    TEXT("{\"BoneName\":\"Head\",\"Position\":{\"X\":1.0,\"Y\":2.0,\"Z\":3.0}}"));
+Client->SendMessage(poseJson);
+```
+
+**5. Data Flow**
+```
+Unreal Client
+    └─> WebSocket Connection (ws://localhost:8080/ws/unreal-pose?name=UnrealPlayer1)
+        └─> WebSocketsManager.OnNewWebSocketConnectedHandler
+            └─> Create Sub-Pipeline: "UnrealPlayer1-unreal-pose"
+                └─> WebSocketSource<UnrealPose>
+                    └─> Deserialize (UnrealPoseFormat)
+                        └─> Store to Dataset
+                            └─> C:\SAAC\Data\Session\UnrealPlayer1.psi\UnrealPoseData_000000.psi
+```
+
 ## Practical Example: Annotation System
 
-The annotation system in SAAC demonstrates a complete WebSocket implementation:
+The annotation system in SAAC demonstrates a complete WebSocket implementation with HTTP server integration:
 
 ### Server Side (C#)
 
 ```csharp
-// Create WebSocket manager
-var wsManager = new WebSocketsManager(
-    isServer: true,
-    prefixAddress: new List<string> { "http://localhost:8080/" },
-    restrictToSecure: false
-);
+// Create WebSocket manager with annotations enabled
+var wsManager = new HTTPAnnotationsComponent(
+    server,
+    new List<string> { 
+        "http://localhost:8080/ws/",  // WebSocket endpoint
+        "http://localhost:8080/"       // HTTP server for web page
+    },
+    annotationSchemaDirectory,
+    annotationWebPage);
 
 // Handle new connections
 wsManager.OnNewWebSocketConnectedHandler += (sender, args) =>
