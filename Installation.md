@@ -9,8 +9,9 @@ In the _Visual Studio Installer_:
    - **Workload tab**: .NET desktop development
    - **Workload tab**: Desktop development with C++
    - **Component tab**: .NET Framework 4.8 SDK and targeting pack
-   - **Component tab**: C++ ATL for x64/x86 build tools (14.50 or lastest)
-   - **Component tab**: C++ ATL with Spectre mitigations for x64/x86 (14.50 or latest)
+   - **Component tab**: C++ ATL for latest v143 build tools (x64/x86)
+   - **Component tab**: MSVC v143 - VS 2022 C++ x64/x86 Spectre-mitigated libs (Latest)
+   - **Component tab**: C++ ATL for latest v143 build tools with Spectre Mitigations (x86 & x64)
 
 ## 2. Git
    - For cloning repositories
@@ -63,6 +64,7 @@ msbuild Psi.sln /p:Configuration=Release
 The build will output NuGet packages to `builds/PsiPackages`.
 
 **!!! You must build Psi NuGet packages in Release mode on the PsiStudio branch !!!**
+Depending of the Visual Studio version you use, you might have to retarget the project SDK to version 10.0.22621.0
 
 You do not need to have a complete successfull solution build to have the NuGet packages.
 For more information about building \\psi visit their [wiki](https://github.com/microsoft/psi/wiki/Building-the-Codebase).
