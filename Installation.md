@@ -59,6 +59,7 @@ msbuild Psi.sln /p:Configuration=Release
 The build will output NuGet packages to `builds/PsiPackages`.
 
 **!!! You must build Psi NuGet packages in Release mode !!!**
+Depending of the Visual Studio version you use, you might have to retarget the project SDK to version 10.0.22621.0
 
 You do not need to have a complete successfull solution build to have the NuGet packages.
 For more information about building \\psi visit their [wiki](https://github.com/microsoft/psi/wiki/Building-the-Codebase).
