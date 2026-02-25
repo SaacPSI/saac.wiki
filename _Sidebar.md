@@ -9,6 +9,7 @@
 * [CameraRemoteApp](CameraRemoteApp)
 * [VideoRemoteApp](VideoRemoteApp)
 * [WhisperRemoteApp](WhisperRemoteApp)
+* [FAQ]
 
 ## 🔧 Integration & Tools
 * [Websocket](WebSocket-Connection)
