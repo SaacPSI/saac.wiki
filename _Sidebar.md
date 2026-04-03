@@ -15,6 +15,7 @@
 * [Websocket](WebSocket-Connection)
 * [Replay](ReplayPipeline-Guide)
 * [Unity Integration](Unity-Integration)
+* [Unreal Integration](Unreal-Integration)
 * [PsiStudio Modifications](PsiStudio-Modifications)
 
 ## 📚 Resources
