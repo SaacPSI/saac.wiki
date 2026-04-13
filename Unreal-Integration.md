@@ -13,7 +13,7 @@ Source files are located in the [`Unreal`](https://github.com/SaacPSI/saac/tree/
 ### Prerequisites
 
 - Unreal Engine project with the **WebSockets** plugin enabled.
-- A running \psi pipeline exposing WebSocket endpoints (see [WebSocketSource](InteropExtension/src/WebSocketSource.cs) / [WebSocketWriter](InteropExtension/src/WebSocketWriter.cs)).
+- A running \psi pipeline exposing WebSocket endpoints (see [WebSocketSource](https://github.com/SaacPSI/saac/tree/master/Components/InteropExtension/src/WebSocketSource.cs) / [WebSocketWriter](https://github.com/SaacPSI/saac/tree/master/Components/InteropExtension/src/WebSocketWriter.cs)).
 
 ### Adding the WebSocket module
 
