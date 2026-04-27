@@ -497,7 +497,7 @@ Same as in the overview.
 
 ### Tab 3: Annotation & LSL
 
-[[/images/ServerApplication_AnnotationAndLSLTab.png]]
+[[/images/ServerApplication_AnnotationANDLSLTab.png]]
 
 The Annotation and LSL tab configures the web-based annotation interface for live labeling and the LabStreamLayer support.
 
