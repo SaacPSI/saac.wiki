@@ -33,7 +33,7 @@ Make sure `lsl.dll` is copied to the output directory so it can be found at runt
 
 When using the **ServerApplication**, LabStreamLayer support can be toggled directly from the **Annotation & LSL** tab via a dedicated checkbox.
 
-[[/images/ServerApplication_Annotation&LSLTab.png]]
+[[/images/ServerApplication_AnnotationANDLSLTab.png]]
 
 When the checkbox is enabled, a `LabStreamLayerManager` is started automatically alongside the pipeline. All LSL-compatible devices that are broadcasting on the network will be discovered automatically and their streams will be recorded into the current session store — no additional configuration is required.
 
