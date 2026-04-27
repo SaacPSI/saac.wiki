@@ -1,19 +1,20 @@
-﻿# ServerApplication - User Guide
+# ServerApplication - User Guide
 
 ## Overview
 
 **ServerApplication** is the central coordination hub for the SAAC framework. It implements the RendezVous protocol, manages distributed Psi applications, provides synchronized control, and optionally handles local data recording and annotation services.
 
 **Key Features**:
--  RendezVous server for process coordination
--  Distributed application discovery
--  Synchronized command distribution (Run, Stop, Close)
--  Process status monitoring
--  Clock synchronization across processes
--  Web-based annotation interface
--  Multi-session management
--  Centralized logging
--  Configuration persistence
+
+- RendezVous server for process coordination
+- Distributed application discovery
+- Synchronized command distribution (Run, Stop, Close)
+- Process status monitoring
+- Clock synchronization across processes
+- Web-based annotation interface
+- Multi-session management
+- Centralized logging
+- Configuration persistence
 
 ## Architecture Role
 
@@ -56,7 +57,7 @@ The ServerApplication window is organized into three tabs: **Overview**, **Confi
 
 ### Tab 1: Overview
 
-[[/images/ServerApplication_OverviewTab.png]]
+\[\[/images/ServerApplication_OverviewTab.png\]\]
 
 The Overview tab provides real-time monitoring and control of connected processes.
 
@@ -64,9 +65,10 @@ The Overview tab provides real-time monitoring and control of connected processe
 
 **Purpose**: Shows all processes registered with the RendezVous server.
 
-[[/images/ServerApplication_ConnectedDevices.png]]
+\[\[/images/ServerApplication_ConnectedDevices.png\]\]
 
 **Device List Display**:
+
 ```
 ┌──────────────────────────────────────────────────────────┐
 │ Connected Devices                                        │
@@ -93,6 +95,7 @@ The Overview tab provides real-time monitoring and control of connected processe
 ```
 
 **Status Indicators**:
+
 - ● **Running** (Green): Process active and streaming data
 - ◐ **Standby** (Orange): Connected but not started
 - ✗ **Error** (Red): Connection lost or error state
@@ -112,6 +115,7 @@ The Overview tab provides real-time monitoring and control of connected processe
 | **Stop** | Send Stop command to process | Running state |
 
 **Device List Features**:
+
 - **Auto-Discovery**: New processes appear automatically
 - **Live Updates**: Status refreshes in real-time
 
@@ -125,6 +129,7 @@ Bulk operations for all connected processes:
 | **Stop All** | Send Stop command to all running | On session start |
 
 **Workflow**:
+
 ```
 1. Start ServerApplication Session
    ↓
@@ -145,13 +150,14 @@ Bulk operations for all connected processes:
 ```
 
 **Enabled States**:
+
 - Initially **disabled** (no devices connected)
 - **Enabled** when at least one device connected
 - Grayed buttons when no applicable devices
 
 #### Actions Panel
 
-[[/images/ServerApplication_ActionsPanel.png]]
+\[\[/images/ServerApplication_ActionsPanel.png\]\]
 
 Main application controls:
 
@@ -163,6 +169,7 @@ Main application controls:
 | **Quit** | Close ServerApplication |
 
 **Button States**:
+
 - **Configure Server**: Always enabled
 - **Start Session**: Always enabled
 - **Stop Session**: Enabled when session active
@@ -170,17 +177,17 @@ Main application controls:
 
 #### Log Display
 
-[[/images/ServerApplication_LogDisplay.png]]
+\[\[/images/ServerApplication_LogDisplay.png\]\]
 
 Real-time activity log.
 
 **Log Features**:
-- **Auto-scroll**: Automatically scrolls to newest entries
 
+- **Auto-scroll**: Automatically scrolls to newest entries
 
 ### Tab 2: Configuration
 
-[[/images/ServerApplication_ConfigurationTab.png]]
+\[\[/images/ServerApplication_ConfigurationTab.png\]\]
 
 The Configuration tab contains all server and recording settings.
 
@@ -195,7 +202,8 @@ The Configuration tab contains all server and recording settings.
 | **Clock Port** | Port for time sync | 11500 | 1024-65535 |
 
 **Host Address Options**:
-- **0.0.0.0**: Listen on all network interfaces (recommended)
+
+- **0\.0.0.0**: Listen on all network interfaces (recommended)
 - **localhost**: Localhost only (local testing)
 - **Specific IP**: Listen on specific network adapter
 
@@ -209,22 +217,24 @@ The Configuration tab contains all server and recording settings.
 | **Process** | 1 process = 1 store | Default (best practice) |
 | **Dictionnary** | user defined | RGPD (audio, webcam stream separate from others) |
 
-[[/images/ServerApplication_StoreModeSelection.png]]
+\[\[/images/ServerApplication_StoreModeSelection.png\]\]
 
 **Independant Mode**:
+
 - Each remote stream have a store.
 - Best for data performance.
 - Limitation of data management.
 
 **Process Mode**:
+
 - Each remote process records into a store.
 - Best for data management.
 - Limitation of performance for high frequency/high size data.
 
 **Dictonnary Mode**:
+
 - Stream are recorded in user defined store (or Independant mode)
 - The configuration is provided inside the extra configuration file see External Configuration part.
-
 
 #### Dataset Configuration (Centralized Mode Only)
 
@@ -232,17 +242,18 @@ Enabled only when Store Mode = Centralized:
 
 | Control | Description | Example |
 |---------|-------------|---------|
-| **Dataset Path** | Directory for stores | C:\SAAC_Data |
+| **Dataset Path** | Directory for stores | C:\\SAAC_Data |
 | **Dataset Name** | Dataset identifier | Experiment_2024 |
 | **Session Mode** | Unique, Increment, Overwrite | Auto-increment |
 | **Session Name** | Current session name | SessionCVE_2user |
 
 **Dataset Path**:
-- **Requirements**:
+
+- **Requirements**: 
   - Fast storage (SSD recommended)
   - Sufficient space (estimate: streams × duration × data rate)
   - Permissions to write
-- **Best Practices**:
+- **Best Practices**: 
   - Use dedicated data drive
   - Avoid network shares
   - Regular backups
@@ -252,6 +263,7 @@ Enabled only when Store Mode = Centralized:
 Depending on Store Mode, the structure varies:
 
 **Independent Mode** (each stream has its own store):
+
 ```
 C:\SAAC_Data\
 └─ Experiment_2024\                      (Dataset Name)
@@ -272,6 +284,7 @@ C:\SAAC_Data\
 ```
 
 **Process Mode** (streams grouped by process):
+
 ```
 C:\SAAC_Data\
 └─ Experiment_2024\
@@ -289,6 +302,7 @@ C:\SAAC_Data\
 ```
 
 **Dictionary Mode** (custom organization via configuration):
+
 ```
 C:\SAAC_Data\
 └─ Experiment_2024\
@@ -316,12 +330,14 @@ Controls how sessions are created and named:
 | **Overwrite** | Replaces existing session | Testing, limited disk space |
 
 **Unique Mode**:
+
 - One session for entire experiment
 - Multiple Start/Stop cycles append to same session
 - Best for: Continuous data collection
 - Example: `MainSession` (keeps appending)
 
 **Increment Mode**:
+
 - Automatic sequential naming
 - New session created each "Start Session"
 - Pattern: `Session_001`, `Session_002`, `Session_003`
@@ -329,15 +345,17 @@ Controls how sessions are created and named:
 - Zero-padded to 3 digits
 
 **Overwrite Mode**:
+
 - Deletes and recreates session
 - Use with caution (data loss!)
 - Best for: Testing configurations
 - Example: `TestSession` (replaced each time)
 
 **Custom Session Names**:
+
 - User enters name in text box
 - Can include timestamps, participant IDs, conditions
-- Examples:
+- Examples: 
   - `Participant_P01_Baseline`
   - `Trial_2024-01-15_Morning`
   - `Experiment_ConditionA_Rep1`
@@ -346,27 +364,27 @@ Controls how sessions are created and named:
 #### Debug Options
 
 | Control | Description | Performance Impact |
-|---------|-------------|-------------------|
+|---------|-------------|--------------------|
 | **Get Streams Logs** | Log every incoming message | Medium-High |
 
 **Use Cases**:
+
 - Logs every incoming stream messages
 - Tracks dropped frames
 - Troubleshooting stream or application issues
 - Increases log verbosity
 
-
 #### External Configuration
 
 | Control | Description | Example |
 |---------|-------------|---------|
-| **Extra Configuration** | JSON config file path | C:\Configs\experiment.json |
+| **Extra Configuration** | JSON config file path | C:\\Configs\\experiment.json |
 
 **External Configuration File**:
 
 Provides advanced stream organization, primarily used for **Dictionary Store Mode**. This JSON file maps individual streams to custom store names, allowing flexible data organization.
 It include stream definitions like topic, type, classFormat, and streamToStore for Unity application as their are technical limitations.
- A folder containing the DLL with serializations classes (if needed) should be present as following:
+A folder containing the DLL with serializations classes (if needed) should be present as following:
 
 ```
 Configs\
@@ -377,6 +395,7 @@ Configs\
 ```
 
 **Purpose**:
+
 - Group related streams into custom stores
 - Organize data by body part, sensor type, or function
 - Control which streams go into which store files
@@ -446,6 +465,7 @@ Configs\
 | **streamToStore** | Target store name | "Heads", "Task" |
 
 **Result**:
+
 ```
 Session_001\
 ├─ Heads\            (Contains 1-Head, 2-Head, 3-Head)
@@ -456,6 +476,7 @@ Session_001\
 ```
 
 **Benefits**:
+
 - **Logical Organization**: Group related data together
 - **Performance**: Separate high-frequency from low-frequency data
 - **Analysis**: Easier to load related streams
@@ -474,11 +495,11 @@ Session_001\
 
 Same as in the overview.
 
-### Tab 3: Annotation
+### Tab 3: Annotation & LSL
 
-[[/images/ServerApplication_AnnotationTab.png]]
+\[\[/images/ServerApplication_Annotation&LSLTab.png\]\]
 
-The Annotation tab configures the web-based annotation interface for live labeling.
+The Annotation and LSL tab configures the web-based annotation interface for live labeling and the LabStreamLayer support.
 
 #### Enable Annotations
 
@@ -487,11 +508,13 @@ The Annotation tab configures the web-based annotation interface for live labeli
 | **Enable Annotations** | Activate annotation server | inactive |
 
 **When Enabled**:
+
 - Starts embedded web server
 - Hosts annotation interface
 - Stores annotations in Psi stores
 
 **When Disabled**:
+
 - No annotation server
 
 #### Annotation Settings
@@ -500,9 +523,10 @@ The Annotation tab configures the web-based annotation interface for live labeli
 
 | Control | Description | Example |
 |---------|-------------|---------|
-| **Schema Directory** | Path to annotation schemas | C:\Users\username\Documents\PsiStudio\AnnotationSchemas |
+| **Schema Directory** | Path to annotation schemas | C:\\Users\\username\\Documents\\PsiStudio\\AnnotationSchemas |
 
 **Schema Location**:
+
 - Can use PsiStudio's default schemas: `C:\Users\<username>\Documents\PsiStudio\AnnotationSchemas`
 - Or custom directory with your own schemas
 - Schemas are compatible with [PsiStudio Time-Interval Annotations](https://github.com/microsoft/psi/wiki/Time-Interval-Annotations)
@@ -515,6 +539,7 @@ The Annotation tab configures the web-based annotation interface for live labeli
 | **Web Page (HTML)** | Custom annotation UI | Built-in interface |
 
 **Options**:
+
 - **Built-in**: Use default SAAC annotation interface
 - **Custom**: Provide custom HTML/JavaScript interface
 
@@ -525,6 +550,7 @@ The Annotation tab configures the web-based annotation interface for live labeli
 | **Annotation Port** | HTTP port for web interface | 8080 | 1024-65535 |
 
 **Accessing Annotation Interface**:
+
 - URL: `http://localhost:8080` (local)
 - URL: `http://<server-ip>:8080` (remote)
 - Opens in any modern web browser
@@ -532,16 +558,19 @@ The Annotation tab configures the web-based annotation interface for live labeli
 
 **URL configuration**
 You may have an access denied at start, if the application does not have the permission to listen at the given URL.
+
 - You can run the application in admin mode.
 - You can run a Windows command to give permission:
 
 ` netsh http add urlacl url=http://{IP}:{Port}/ user=Everyone`
 
 Where:
+
 - {IP} is set in the Configuration tab **RendezVous Host**
-- {Port} is the **Annotation Port** 
+- {Port} is the **Annotation Port**
 
 **Annotation Workflow**:
+
 ```
 1. Configure annotation settings
    ↓
@@ -565,10 +594,12 @@ Where:
 ```
 
 **Annotation Interface Features**:
+
 - **Timeline Visualization**: See all streams on synchronized timeline
 - **Multi-User**: Multiple annotators simultaneously
 
 **Annotation Storage**:
+
 ```
 Annotations stored as Psi stream:
 ├─ Stream name: "Annotations"
@@ -582,6 +613,94 @@ Annotations stored as Psi stream:
 └─ Indexed for fast retrieval
 ```
 
+#### Enable LabStreamLayer Support
+
+| Control | Description | Default |
+|---------|-------------|---------|
+| **Enable LabStreamLayer** | Activate LSL stream discovery and recording | inactive |
+
+**When Enabled**:
+
+- Starts continuous LSL stream resolver
+- Automatically discovers all active LSL streams on the network
+- Creates a PSI component per stream and records it into the current session
+- Streams are stored using the configured Store Mode
+
+**When Disabled**:
+
+- No LSL discovery or recording
+
+#### LSL Device Mapping
+
+The device mapping table allows you to assign a custom PSI store name to a specific LSL device, identified by its **source ID**.
+
+| Column | Description | Example |
+|--------|-------------|---------|
+| **Device Source ID** | The LSL source ID of the device | `DE:61:05:77:76:2B` |
+| **Device Name** | The store name used for all stream of the device | `Biopoint_1` |
+
+**Purpose**:
+
+- Override the default store name (which falls back to the source ID)
+- Group streams from the same device under a meaningful name
+- Make recorded data easier to identify in PsiStudio
+
+**Example**:
+
+```
+┌──────────────────────────┬──────────────────────────┐
+│ Device Source ID         │ Device Name              │
+├──────────────────────────┼──────────────────────────┤
+│ DE:61:05:77:76:2B        │ Biopoint_1               │
+│ DE:20:90:1B:1D:2C        │ Biopoint_2               │
+│ 0dd5b864f                │ Faros                    │
+└──────────────────────────┴──────────────────────────┘
+```
+
+**Adding / Removing Entries**:
+
+- Click **Add Mapping** to add a new row
+- Fill in the LSL source ID and the desired PSI store name
+- Click **Remove** on a row to delete it
+- Click **Save Configuration** to persist the mapping
+
+**Supported Stream Formats**:
+
+LSL streams are automatically mapped to their PSI type based on the channel format declared in the LSL stream info:
+
+| LSL Format | PSI Type |
+|------------|----------|
+| `cf_string` | `string` |
+| `cf_double64` | `double` |
+| `cf_float32` | `float` |
+| `cf_int64` | `long` |
+| `cf_int32` | `int` |
+| `cf_int16` | `short` |
+| `cf_int8` | `char` |
+| `cf_undefined` | *(ignored)* |
+
+**LSL Workflow**:
+
+```
+1. Configure device mapping (optional)
+   ↓
+2. Enable LabStreamLayer
+   ↓
+3. Save configuration
+   ↓
+4. Start session
+   ↓
+5. ServerApplication discovers LSL streams automatically
+   ↓
+6. Each new stream creates a PSI subpipeline and starts recording
+   ↓
+7. Streams are stored in the current session under their mapped names
+   ↓
+8. Stop session
+   ↓
+9. LSL data available alongside other streams in PsiStudio
+```
+
 ## Common Workflows
 
 ### Workflow 1: Basic Coordination (Independent Recording)
@@ -589,34 +708,28 @@ Annotations stored as Psi stream:
 **Scenario**: Coordinate multiple applications with local independent recording
 
 **Configuration**:
+
 1. **Configuration Tab**:
    - RendezVous Host: localhost
    - RendezVous Port: 13330
    - Store Mode: **Independent**
-   - Dataset Path: D:\Recordings
+   - Dataset Path: D:\\Recordings
    - Dataset Name: Experiment_2024
    - Session Mode: Unique
    - Session Name: MainSession
-
 2. Save configuration
-
 3. Click **"Start Session"**
-
 4. Start remote applications:
    - VideoRemoteApp
    - CameraRemoteApp
    - WhisperRemoteApp
-
 5. **Overview Tab**:
    - Verify all appear in Connected Devices
    - Click **"Start All"**
-
 6. All applications begin simultaneously
    - Each stream recorded in separate store folder
    - Best performance for high-frequency data
-
 7. Click **"Stop All"** when finished
-
 8. Click **"Stop Session"**
 
 **Result**: Synchronized multi-modal capture with independent stores per stream
@@ -626,32 +739,26 @@ Annotations stored as Psi stream:
 **Scenario**: Group streams by process for better data management
 
 **Configuration**:
+
 1. **Configuration Tab**:
    - RendezVous Host: 0.0.0.0
    - Store Mode: **Process**
-   - Dataset Path: D:\Experiments
+   - Dataset Path: D:\\Experiments
    - Dataset Name: UserStudy_2024
    - Session Mode: Increment
    - Session Name: Session
-
 2. Save configuration
-
 3. Click **"Start Session"**
    - Session_001 created automatically
-
 4. Start remote applications
-
 5. **Overview Tab**:
    - All devices appear
    - Click **"Start All"**
-
 6. ServerApplication records all streams grouped by process:
-   - D:\Experiments\UserStudy_2024\Session_001\VideoCapture1\ (all video streams)
-   - D:\Experiments\UserStudy_2024\Session_001\CameraApp1\ (all camera streams)
-   - D:\Experiments\UserStudy_2024\Session_001\WhisperApp\ (all audio streams)
-
+   - D:\\Experiments\\UserStudy_2024\\Session_001\\VideoCapture1\\ (all video streams)
+   - D:\\Experiments\\UserStudy_2024\\Session_001\\CameraApp1\\ (all camera streams)
+   - D:\\Experiments\\UserStudy_2024\\Session_001\\WhisperApp\\ (all audio streams)
 7. Click **"Stop All"** then **"Stop Session"** when finished
-
 8. Repeat for more trials:
    - Click **"Start Session"** again → creates Session_002
 
@@ -662,33 +769,25 @@ Annotations stored as Psi stream:
 **Scenario**: Real-time behavioral annotation during experiment
 
 **Setup**:
-1. **Configuration Tab**:
-   - Store Mode: Centralized
-   - Dataset Path: C:\Studies
-   - Dataset Name: Behavior_Study
 
-2. **Annotation Tab**:
-   - Enable Annotations: ?
-   - Schema Directory: C:\Schemas\Behavior
-   - Annotation Port: 8080
-
-3. Save configuration
-
-4. Start session
-
-5. Start remote applications
-
-6. Open browser to http://localhost:8080
-
-7. Annotation interface loads with behavior schema
-
-8. Click **"Start All"**
-
-9. Annotator watches live video and marks behaviors:
-   - Press "1" for "Hand Raise"
-   - Press "2" for "Turn Head"
-   - Type notes for interesting events
-
+ 1. **Configuration Tab**:
+    - Store Mode: Centralized
+    - Dataset Path: C:\\Studies
+    - Dataset Name: Behavior_Study
+ 2. **Annotation Tab**:
+    - Enable Annotations: ?
+    - Schema Directory: C:\\Schemas\\Behavior
+    - Annotation Port: 8080
+ 3. Save configuration
+ 4. Start session
+ 5. Start remote applications
+ 6. Open browser to http://localhost:8080
+ 7. Annotation interface loads with behavior schema
+ 8. Click **"Start All"**
+ 9. Annotator watches live video and marks behaviors:
+    - Press "1" for "Hand Raise"
+    - Press "2" for "Turn Head"
+    - Type notes for interesting events
 10. Stop session
 
 **Result**: Video data + synchronized behavioral annotations
@@ -698,6 +797,7 @@ Annotations stored as Psi stream:
 ### Connection Issues
 
 **No Processes Connecting**:
+
 - Verify ServerApplication is running
 - Check firewall allows port 13330
 - Test with: `telnet <server-ip> 13330`
@@ -705,12 +805,14 @@ Annotations stored as Psi stream:
 - Check network connectivity: `ping <server-ip>`
 
 **Process Connects Then Disconnects**:
+
 - Check network stability
 - Verify no port conflicts
 - Review server logs for errors
 - Check process logs for exceptions
 
 **"Connection Refused" Error**:
+
 - ServerApplication not started
 - Wrong port number
 - Firewall blocking
@@ -719,6 +821,7 @@ Annotations stored as Psi stream:
 ### Recording Issues
 
 **Store Creation Failed**:
+
 - Verify Dataset Path exists
 - Check disk permissions
 - Ensure sufficient free space (>10 GB)
@@ -726,6 +829,7 @@ Annotations stored as Psi stream:
 - Avoid special characters
 
 **Streams Not Recording**:
+
 - Verify Store Mode = Centralized
 - Check process is Running (not Standby)
 - Review debug logs (enable "Get Streams Logs")
@@ -733,6 +837,7 @@ Annotations stored as Psi stream:
 - Check network connectivity
 
 **High CPU/Memory Usage**:
+
 - Too many streams for single machine
 - Consider Process Store Mode (distributed)
 - Reduce stream count
@@ -742,6 +847,7 @@ Annotations stored as Psi stream:
 ### Annotation Issues
 
 **Annotation Page Won't Load**:
+
 - Verify "Enable Annotations" is checked
 - Check annotation port (default 8080)
 - Test URL: `http://localhost:8080`
@@ -749,12 +855,14 @@ Annotations stored as Psi stream:
 - Verify web server started (check logs)
 
 **Schemas Not Loading**:
+
 - Verify Schema Directory path is correct
 - Check schema JSON files are valid
 - Ensure schema files have .json extension
 - Review configuration logs for errors
 
 **Annotations Not Saving**:
+
 - Verify session is running
 - Check disk space
 - Review annotation logs
@@ -763,6 +871,7 @@ Annotations stored as Psi stream:
 ### Performance Issues
 
 **Slow Response Times**:
+
 - Too many connected processes
 - Network bandwidth saturated
 - Check CPU/memory usage
@@ -770,6 +879,7 @@ Annotations stored as Psi stream:
 - Use faster network (gigabit)
 
 **Dropped Frames**:
+
 - Disk too slow (use SSD)
 - CPU overloaded
 - Check per-stream statistics
@@ -785,13 +895,11 @@ Annotations stored as Psi stream:
    - Gigabit Ethernet minimum
    - Switch, not hub
    - Document network topology
-
 2. **Port Management**:
    - Document all port assignments
    - Avoid conflicts with other services
    - Use consistent port ranges
    - Configure firewalls beforehand
-
 3. **Testing**:
    - Test connectivity before experiments
    - Verify all devices can reach server
@@ -804,16 +912,14 @@ Annotations stored as Psi stream:
    - **Centralized**: Simplifies analysis, single location
    - **Distributed**: Better for bandwidth-limited networks
    - Hybrid: Critical data centralized, rest distributed
-
 2. **Storage Planning**:
-   - Estimate required space:
+   - Estimate required space: 
      - Video: ~14 GB/hour (Full HD, 30fps)
      - Audio: ~100 MB/hour
      - Body tracking: ~50 MB/hour
      - Total: ~15-20 GB/hour for full setup
    - Plan for 2-3x estimated (safety margin)
    - Use fast storage (SSD, RAID)
-
 3. **Session Management**:
    - Use auto-increment for trials
    - Manual names for distinct experiments
@@ -827,13 +933,11 @@ Annotations stored as Psi stream:
    - Test with annotators beforehand
    - Use clear, unambiguous labels
    - Assign intuitive hotkeys
-
 2. **Annotation Team**:
    - Train annotators on interface
    - Establish coding guidelines
    - Inter-rater reliability checks
    - Regular calibration meetings
-
 3. **Live vs Post-Capture**:
    - **Live**: Real-time, better context, can be stressful
    - **Post-Capture**: More flexible, can replay, slower
@@ -847,14 +951,12 @@ Annotations stored as Psi stream:
    - [ ] Storage capacity verified
    - [ ] All applications installed
    - [ ] Configurations saved and backed up
-
 2. **Monitoring**:
    - Watch Connected Devices panel
    - Monitor logs for warnings
    - Check disk space periodically
    - Track session durations
    - Note any anomalies
-
 3. **Maintenance**:
    - Clean old session data
    - Update applications periodically
