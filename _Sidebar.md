@@ -16,7 +16,7 @@
 * [Replay](ReplayPipeline-Guide)
 * [Unity Integration](Unity-Integration)
 * [Unreal Integration](Unreal-Integration)
-* [LabStreamLayer-Integration](LabStreamLayer-Integration)
+* [LabStreamLayer Integration](LabStreamLayer-Integration)
 * [PsiStudio Modifications](PsiStudio-Modifications)
 
 ## 📚 Resources

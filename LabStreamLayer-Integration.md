@@ -33,11 +33,34 @@ Make sure `lsl.dll` is copied to the output directory so it can be found at runt
 
 When using the **ServerApplication**, LabStreamLayer support can be toggled directly from the **Annotation & LSL** tab via a dedicated checkbox.
 
-[[/images/ServerApplication_AnnotationTab.png]]
+[[/images/ServerApplication_Annotation&LSLTab.png]]
 
 When the checkbox is enabled, a `LabStreamLayerManager` is started automatically alongside the pipeline. All LSL-compatible devices that are broadcasting on the network will be discovered automatically and their streams will be recorded into the current session store — no additional configuration is required.
 
 ---
+
+## Devices
+
+### SifiBridge
+
+Example using [SiFi Bridge CLI](https://docs.sifilabs.com/sifibridge/commands), use this [version](https://github.com/SiFiLabs/sifi-bridge-pub/releases/tag/2.0.0-b9) for multi-sensor support. 
+
+```
+>sifibridge --lsl -q
+>>list ble
+*You will have the list of devices with their mac adress, for each device available. For for each device you want, do the two following commands:*
+>>new NAME_OF_YOUR_DEVICE
+*For example "new GreenBiopoint"*
+>>connect xx:xx:xx:xx:xx (mac adress)
+...
+>>start --all
+...
+>>stop --all
+>>command --all power-off
+```
+
+### Extract from store to CSV
+See [PsiToolStore](https://github.com/microsoft/psi/tree/master/Sources/Tools/PsiStoreTool)
 
 ## Classes
 
