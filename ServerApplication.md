@@ -57,7 +57,7 @@ The ServerApplication window is organized into three tabs: **Overview**, **Confi
 
 ### Tab 1: Overview
 
-\[\[/images/ServerApplication_OverviewTab.png\]\]
+[[/images/ServerApplication_OverviewTab.png]]
 
 The Overview tab provides real-time monitoring and control of connected processes.
 
@@ -65,7 +65,7 @@ The Overview tab provides real-time monitoring and control of connected processe
 
 **Purpose**: Shows all processes registered with the RendezVous server.
 
-\[\[/images/ServerApplication_ConnectedDevices.png\]\]
+[[/images/ServerApplication_ConnectedDevices.png]]
 
 **Device List Display**:
 
@@ -157,7 +157,7 @@ Bulk operations for all connected processes:
 
 #### Actions Panel
 
-\[\[/images/ServerApplication_ActionsPanel.png\]\]
+[[/images/ServerApplication_ActionsPanel.png]]
 
 Main application controls:
 
@@ -177,7 +177,7 @@ Main application controls:
 
 #### Log Display
 
-\[\[/images/ServerApplication_LogDisplay.png\]\]
+[[/images/ServerApplication_LogDisplay.png]]
 
 Real-time activity log.
 
@@ -187,7 +187,7 @@ Real-time activity log.
 
 ### Tab 2: Configuration
 
-\[\[/images/ServerApplication_ConfigurationTab.png\]\]
+[[/images/ServerApplication_ConfigurationTab.png]]
 
 The Configuration tab contains all server and recording settings.
 
@@ -217,7 +217,7 @@ The Configuration tab contains all server and recording settings.
 | **Process** | 1 process = 1 store | Default (best practice) |
 | **Dictionnary** | user defined | RGPD (audio, webcam stream separate from others) |
 
-\[\[/images/ServerApplication_StoreModeSelection.png\]\]
+[[/images/ServerApplication_StoreModeSelection.png]]
 
 **Independant Mode**:
 
@@ -497,7 +497,7 @@ Same as in the overview.
 
 ### Tab 3: Annotation & LSL
 
-\[\[/images/ServerApplication_Annotation&LSLTab.png\]\]
+[[/images/ServerApplication_Annotation&LSLTab.png]]
 
 The Annotation and LSL tab configures the web-based annotation interface for live labeling and the LabStreamLayer support.
 
