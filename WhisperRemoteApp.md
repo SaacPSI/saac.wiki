@@ -618,13 +618,15 @@ Whisper model selection and settings:
 - Click **Browse** to select location
 - Recommended: Fast SSD drive
 
+You can download models from [https://huggingface.co/sandrohanea/whisper.net/tree/main/](https://huggingface.co/sandrohanea/whisper.net/tree/main/) and load them in the Specific Model Configuration.
+
 **Specific Model Configuration**:
 
 [[/images/WhisperRemoteApp_SpecificModel.png]]
 
 | Control | Description | Example |
 |---------|-------------|---------|
-| **Specific Model Path** | Path to custom ONNX model | D:\Models\whisper_medical.onnx |
+| **Specific Model Path** | Path to custom ONNX model | D:\Models\whisper_medical.bin |
 
 **Custom Model Requirements**:
 - ONNX format
