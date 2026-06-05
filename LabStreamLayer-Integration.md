@@ -48,10 +48,14 @@ Example using [SiFi Bridge CLI](https://docs.sifilabs.com/sifibridge/commands), 
 ```
 >sifibridge --lsl -q
 >>list ble
-*You will have the list of devices with their mac address, for each device available. For for each device you want, do the two following commands:*
+
+
+*You will have the list of devices with their mac address, of each device available. For each device you want, do the two following commands:*
 >>new NAME_OF_YOUR_DEVICE
 *For example "new GreenBiopoint"*
 >>connect xx:xx:xx:xx:xx (mac adress)
+
+
 ...
 >>start --all
 ...
