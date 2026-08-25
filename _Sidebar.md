@@ -29,3 +29,4 @@
 * [Official Platform for Situated Intelligence](https://github.com/microsoft/psi)
 * [Fork Platform for Situated Intelligence](https://github.com/SaacPSI/psi)
 * [Project Page](https://www.imt-atlantique.fr/fr/recherche-innovation/collaborer/projet/saac)
+* [Discord Server](https://discord.gg/nMAn72V6a)
