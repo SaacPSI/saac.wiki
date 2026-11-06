@@ -1,5 +1,7 @@
 ﻿# CameraRemoteApp - User Guide
 
+> **Recording session setup:** step-by-step configuration for a recording session in [Recording Session Setup](Recording-Session-Setup#cameraremoteapp) ([PDF guide](files/CameraRemoteApp-Setup-Guide.pdf)).
+
 ## Overview
 
 **CameraRemoteApp** is a multi-sensor capture application supporting various depth cameras and RGB cameras. It provides unified configuration for Azure Kinect, Nuitrack-compatible sensors (Orbbec, RealSense), Kinect v2, and standard cameras with network streaming and local recording capabilities.

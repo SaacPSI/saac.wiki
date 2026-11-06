@@ -1,5 +1,7 @@
 # ServerApplication - User Guide
 
+> **Recording session setup:** step-by-step configuration for a recording session in [Recording Session Setup](Recording-Session-Setup#serverapplication) ([PDF guide](files/ServerApplication-Setup-Guide.pdf)).
+
 ## Overview
 
 **ServerApplication** is the central coordination hub for the SAAC framework. It implements the RendezVous protocol, manages distributed Psi applications, provides synchronized control, and optionally handles local data recording and annotation services.

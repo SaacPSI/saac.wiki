@@ -55,6 +55,8 @@ USB camera capture from simple RGB to skeleton tracking, supporting multiple cam
 ### WhisperRemoteApp: 
 Speech recognition and transcription service using Whisper models. Provides real-time transcription with support for multiple languages, streaming of both audio and transcription results, and integration with other SAAC applications.
 
+The [Recording Session Setup](Recording-Session-Setup) page describes how to set up a recording session with these applications, with a PDF guide for each of them.
+
 # Components
 
 SAAC provides an ecosystem of components organized by domain and dependencies:

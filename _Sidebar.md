@@ -9,6 +9,7 @@
 * [CameraRemoteApp](CameraRemoteApp)
 * [VideoRemoteApp](VideoRemoteApp)
 * [WhisperRemoteApp](WhisperRemoteApp)
+* [Recording Session Setup](Recording-Session-Setup)
 * [FAQ](Faq)
 
 ## 📊 Analysis

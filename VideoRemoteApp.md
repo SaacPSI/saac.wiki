@@ -1,5 +1,7 @@
 ﻿# VideoRemoteApp - User Guide
 
+> **Recording session setup:** step-by-step configuration for a recording session in [Recording Session Setup](Recording-Session-Setup#videoremoteapp) ([PDF guide](files/VideoRemoteApp-Setup-Guide.pdf)).
+
 ## Overview
 
 **VideoRemoteApp** is a screen capture application that captures desktop regions and streams them to the SAAC framework. It provides flexible cropping, JPEG encoding, network streaming via RendezVous, and optional local recording capabilities.

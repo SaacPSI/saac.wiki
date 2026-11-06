@@ -1,5 +1,7 @@
 ﻿# WhisperRemoteApp - User Guide
 
+> **Recording session setup:** step-by-step configuration for a recording session in [Recording Session Setup](Recording-Session-Setup#whisperremoteapp) ([PDF guide](files/WhisperRemoteApp-Setup-Guide.pdf)).
+
 ## Overview
 
 **WhisperRemoteApp** is a speech recognition and transcription application powered by OpenAI's Whisper models. It captures audio from multiple sources (microphones, WAV files, Psi datasets), performs speech-to-text conversion with Voice Activity Detection (VAD), and streams results via the SAAC framework.
