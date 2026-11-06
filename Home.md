@@ -83,6 +83,7 @@ SAAC provides an ecosystem of components organized by domain and dependencies:
 - Visualizations: Custom visualization components
 - AnnotationsComponents: Annotation tools for data labeling
 - AttentionMeasures: Gaze and attention analysis
+- CollaborationIndices: Collaboration indicators on a sliding window, collaboration score and profiles ([documentation](CollaborationIndices-Component))
 
 ### Integration:
 - Unity integration components

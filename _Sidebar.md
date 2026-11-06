@@ -11,6 +11,9 @@
 * [WhisperRemoteApp](WhisperRemoteApp)
 * [FAQ](Faq)
 
+## 📊 Analysis
+* [CollaborationIndices](CollaborationIndices-Component)
+
 ## 🔧 Integration & Tools
 * [Websocket](WebSocket-Connection)
 * [Replay](ReplayPipeline-Guide)
